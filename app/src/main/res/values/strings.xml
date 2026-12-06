@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common UI strings. app_name is provided per design flavor. -->
+
+    <string name="action_open">Öffnen</string>
+    <string name="action_open_with">Öffnen mit…</string>
+    <string name="action_share">Teilen</string>
+    <string name="action_copy">Kopieren</string>
+    <string name="action_cut">Ausschneiden</string>
+    <string name="action_paste">Einfügen</string>
+    <string name="action_move">Verschieben</string>
+    <string name="action_rename">Umbenennen</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_create_folder">Neuer Ordner</string>
+    <string name="action_properties">Eigenschaften</string>
+    <string name="action_select_all">Alles auswählen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_ok">OK</string>
+    <string name="action_extract">Entpacken</string>
+    <string name="action_compress">Als ZIP packen</string>
+    <string name="action_restore">Wiederherstellen</string>
+    <string name="action_bookmark">Lesezeichen</string>
+
+    <string name="empty_folder">Dieser Ordner ist leer</string>
+    <string name="no_storage">Noch kein Speicherort ausgewählt</string>
+    <string name="choose_storage">Ordner auswählen</string>
+    <string name="search_hint">Suchen…</string>
+    <string name="trash_title">Papierkorb</string>
+    <string name="bookmarks_title">Lesezeichen</string>
+    <string name="recent_title">Zuletzt geöffnet</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="sort_by">Sortieren nach</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_date">Datum</string>
+    <string name="sort_size">Größe</string>
+    <string name="sort_type">Typ</string>
+    <string name="show_hidden">Versteckte Dateien</string>
+    <string name="grid_view">Raster</string>
+    <string name="list_view">Liste</string>
+    <string name="delete_confirm">Wirklich löschen?</string>
+    <string name="item_deleted">Gelöscht – rückgängig?</string>
+    <string name="undo">Rückgängig</string>
+    <string name="paste_here">Hier einfügen</string>
+    <string name="new_folder_name">Ordnername</string>
+    <string name="rename_hint">Neuer Name</string>
+</resources>

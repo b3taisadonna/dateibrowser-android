@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- background -->
+    <path android:fillColor="#FFFFD400" android:pathData="M0,0 h320 v180 h-320 z" />
+
+    <!-- diagonal stripes -->
+    <path android:fillColor="#FF111111" android:pathData="M250,0 l30,0 l-60,60 l-30,0 z" />
+    <path android:fillColor="#FF111111" android:pathData="M280,0 l30,0 l-60,60 l-30,0 z" />
+    <path android:fillColor="#FF111111" android:pathData="M310,0 l10,0 l-40,40 l-10,0 z" />
+
+    <!-- hard shadow -->
+    <path
+        android:fillColor="#FFFF5A5F"
+        android:pathData="M54,68 h22 a6,6 0 0 1 6,6 v6 h-40 v-6 a6,6 0 0 1 6,-6 z M46,80 h90 a10,10 0 0 1 10,10 v30 a10,10 0 0 1 -10,10 h-90 a10,10 0 0 1 -10,-10 v-30 a10,10 0 0 1 10,-10 z" />
+
+    <!-- folder body -->
+    <path
+        android:fillColor="#FF111111"
+        android:pathData="M40,72 h90 a10,10 0 0 1 10,10 v30 a10,10 0 0 1 -10,10 h-90 a10,10 0 0 1 -10,-10 v-30 a10,10 0 0 1 10,-10 z" />
+
+    <!-- tab -->
+    <path
+        android:fillColor="#FF111111"
+        android:pathData="M48,60 h22 a6,6 0 0 1 6,6 v6 h-40 v-6 a6,6 0 0 1 6,-6 z" />
+
+    <!-- file lines -->
+    <path android:fillColor="#FFFFFDF5" android:pathData="M48,86 h56 a3,3 0 0 1 0,6 h-56 a3,3 0 0 1 0,-6 z" />
+    <path android:fillColor="#FFFFD400" android:pathData="M48,100 h36 a3,3 0 0 1 0,6 h-36 a3,3 0 0 1 0,-6 z" />
+
+    <!-- star -->
+    <path android:fillColor="#FF111111" android:pathData="M200,60 l4,10 10,4 -10,4 -4,10 -4,-10 -10,-4 10,-4 z" />
+    <path android:fillColor="#FFFF5A5F" android:pathData="M242,110 l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3 z" />
+</vector>
