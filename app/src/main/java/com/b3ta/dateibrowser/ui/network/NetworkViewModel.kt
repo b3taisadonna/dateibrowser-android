@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.b3ta.dateibrowser.DateiBrowserApp
 import com.b3ta.dateibrowser.core.net.FtpBrowser
 import com.b3ta.dateibrowser.core.net.RemoteEntry
+import com.b3ta.dateibrowser.core.net.SmbBrowser
 import com.b3ta.dateibrowser.core.net.WebDavBrowser
 import com.b3ta.dateibrowser.core.util.mimeFor
 import kotlinx.coroutines.Dispatchers
