@@ -81,6 +81,10 @@ Voraussetzung: Android Studio (JDK 17) mit Android SDK 35.
 
 Die APKs liegen danach unter `app/build/outputs/apk/<flavor>/debug/`.
 
+### APKs automatisch über GitHub Actions
+
+Der Workflow [`.github/workflows/android.yml`](.github/workflows/android.yml) baut bei jedem Push auf `main` alle drei APKs und lädt sie als Artifact „dateibrowser-apks" hoch. Bei einem Tag wie `v1.0` werden die APKs zusätzlich an ein GitHub-Release angehängt. Einmalig auslösen kannst du ihn auch manuell über *Actions → Android APKs → Run workflow*.
+
 ## Roadmap
 
 - Cloud-Direktanbindung per OAuth (Proton Drive, TeraBox) – benötigt registrierte Entwickler-Apps
