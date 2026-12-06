@@ -103,6 +103,11 @@ fun SettingsScreen(
                             fontSize = 18.sp,
                             fontFamily = design.fontFamily
                         )
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            DesignChip("Blockpost", active = state.designKey == "blockpost", onClick = { vm.setDesign("blockpost") })
+                            DesignChip("Nebula", active = state.designKey == "nebula", onClick = { vm.setDesign("nebula") })
+                            DesignChip("Phosphor", active = state.designKey == "phosphor", onClick = { vm.setDesign("phosphor") })
+                        }
                         Text(
                             text = "Alle drei Versionen teilen den gleichen Funktionsumfang – nur die Optik unterscheidet sich.",
                             color = design.onSurface.copy(alpha = 0.6f),

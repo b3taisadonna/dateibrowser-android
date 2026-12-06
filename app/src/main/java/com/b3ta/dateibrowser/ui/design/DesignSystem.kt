@@ -161,9 +161,19 @@ fun activeDesign(): DesignTokens = when (BuildConfig.FLAVOR) {
     else -> BlockpostDesign
 }
 
+/** Runtime override from the settings – makes one APK universal. */
+fun designByKey(key: String?): DesignTokens = when (key) {
+    "nebula" -> NebulaDesign
+    "phosphor" -> PhosphorDesign
+    "blockpost" -> BlockpostDesign
+    else -> activeDesign()
+}
+
 @Composable
-fun DateiBrowserTheme(content: @Composable () -> Unit) {
-    val design = activeDesign()
+fun DateiBrowserTheme(
+    design: DesignTokens = activeDesign(),
+    content: @Composable () -> Unit
+) {
     val scheme = if (design.dark) {
         darkColorScheme(
             primary = design.accent,

@@ -29,6 +29,7 @@ class SettingsRepository(context: Context) {
         val HIDDEN = booleanPreferencesKey("hidden")
         val BOOKMARKS = stringPreferencesKey("bookmarks")
         val RECENT = stringPreferencesKey("recent")
+        val DESIGN = stringPreferencesKey("design_override")
     }
 
     val rootUri: Flow<Uri?> = store.data.map { it[Keys.ROOT]?.let(Uri::parse) }
@@ -40,6 +41,7 @@ class SettingsRepository(context: Context) {
     val showHidden: Flow<Boolean> = store.data.map { it[Keys.HIDDEN] ?: false }
     val bookmarks: Flow<List<Bookmark>> = store.data.map { parseBookmarks(it[Keys.BOOKMARKS]) }
     val recent: Flow<List<RecentEntry>> = store.data.map { parseRecent(it[Keys.RECENT]) }
+    val designKey: Flow<String?> = store.data.map { it[Keys.DESIGN] }
 
     suspend fun setRoot(uri: Uri) = store.edit { it[Keys.ROOT] = uri.toString() }
 
@@ -51,6 +53,10 @@ class SettingsRepository(context: Context) {
     suspend fun setGrid(grid: Boolean) = store.edit { it[Keys.GRID] = grid }
 
     suspend fun setShowHidden(hidden: Boolean) = store.edit { it[Keys.HIDDEN] = hidden }
+
+    suspend fun setDesign(key: String?) = store.edit {
+        if (key == null) it.remove(Keys.DESIGN) else it[Keys.DESIGN] = key
+    }
 
     suspend fun toggleBookmark(bookmark: Bookmark) {
         val current = parseBookmarks(store.data.first()[Keys.BOOKMARKS])

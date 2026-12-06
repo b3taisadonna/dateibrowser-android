@@ -14,6 +14,8 @@ Android-Dateibrowser für **Handy, Tablet und Android TV** – in **drei komplet
 
 Eine visuelle Gegenüberstellung (Handy + TV) liegt in [`docs/design-preview.html`](docs/design-preview.html) – einfach im Browser öffnen.
 
+**Universal-APK:** Das Design lässt sich in den Einstellungen live umschalten – ein APK, alle drei Looks. Die App enthält keinen Native-Code, daher gibt es keine ABI-Splits: ein APK pro Variante läuft auf allen Geräten (Handy, Tablet, TV).
+
 Jede Version hat ihr eigenes App-Icon (adaptiv + monochrom) und einen eigenen TV-Banner. Blockpost ist das Hauptdesign (`com.b3ta.dateibrowser`), Nebula und Phosphor haben eigene App-IDs (`…nebula`, `…phosphor`) und können parallel installiert werden.
 
 ## Funktionen

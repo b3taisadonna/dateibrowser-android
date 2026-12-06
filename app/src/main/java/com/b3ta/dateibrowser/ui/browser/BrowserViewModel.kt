@@ -37,6 +37,7 @@ data class BrowserUiState(
     val recent: List<RecentEntry> = emptyList(),
     val trash: List<TrashEntry> = emptyList(),
     val quickAccess: List<FileItem> = emptyList(),
+    val designKey: String? = null,
     val openedFile: FileItem? = null,
     val message: String? = null
 ) {
@@ -78,6 +79,9 @@ class BrowserViewModel(app: Application) : AndroidViewModel(app) {
         }
         viewModelScope.launch {
             settings.showHidden.collect { hidden -> _state.update { it.copy(showHidden = hidden) }; recompute() }
+        }
+        viewModelScope.launch {
+            settings.designKey.collect { key -> _state.update { it.copy(designKey = key) } }
         }
     }
 
@@ -247,6 +251,10 @@ class BrowserViewModel(app: Application) : AndroidViewModel(app) {
     fun toggleHidden() {
         val next = !_state.value.showHidden
         viewModelScope.launch { settings.setShowHidden(next) }
+    }
+
+    fun setDesign(key: String?) {
+        viewModelScope.launch { settings.setDesign(key) }
     }
 
     fun cycleSort() {
