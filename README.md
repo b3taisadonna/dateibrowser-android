@@ -4,15 +4,17 @@ Android-Dateibrowser für **Handy, Tablet und Android TV** – in **drei komplet
 
 ## Die drei Designs
 
+**Gewähltes Hauptdesign: Blockpost** – es läuft als „DateiBrowser" ohne Suffix. Nebula und Phosphor bleiben als eigene APKs parallel installierbar.
+
 | Version | Stil | Farbwelt |
 |---|---|---|
+| **Blockpost** ★ | Neo-Brutalismus: dicke Outlines, harte Offset-Schatten, große Typografie | Knallgelb / Schwarz / Koralle |
 | **Nebula** | Glassmorphism, Aurora-Gradienten, weiche Glows, runde schwebende Panels | Violett / Türkis auf Nachtblau |
-| **Blockpost** | Neo-Brutalismus: dicke Outlines, harte Offset-Schatten, große Typografie | Knallgelb / Schwarz / Koralle |
 | **Phosphor** | Terminal/OLED: Monospace, Scanlines, scharfe Kanten | Neon-Grün / Bernstein auf Schwarz |
 
 Eine visuelle Gegenüberstellung (Handy + TV) liegt in [`docs/design-preview.html`](docs/design-preview.html) – einfach im Browser öffnen.
 
-Jede Version hat ihr eigenes App-Icon (adaptiv + monochrom), einen eigenen TV-Banner und eine eigene App-ID (`…nebula`, `…blockpost`, `…phosphor`), damit alle drei nebeneinander installiert werden können.
+Jede Version hat ihr eigenes App-Icon (adaptiv + monochrom) und einen eigenen TV-Banner. Blockpost ist das Hauptdesign (`com.b3ta.dateibrowser`), Nebula und Phosphor haben eigene App-IDs (`…nebula`, `…phosphor`) und können parallel installiert werden.
 
 ## Funktionen
 

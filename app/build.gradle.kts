@@ -27,8 +27,6 @@ android {
         }
         create("blockpost") {
             dimension = "design"
-            applicationIdSuffix = ".blockpost"
-            versionNameSuffix = "-blockpost"
         }
         create("phosphor") {
             dimension = "design"

@@ -155,9 +155,10 @@ val LocalDesign = staticCompositionLocalOf { NebulaDesign }
 
 /** The design is baked in per build flavor, so the three APKs really differ. */
 fun activeDesign(): DesignTokens = when (BuildConfig.FLAVOR) {
-    "blockpost" -> BlockpostDesign
+    "nebula" -> NebulaDesign
     "phosphor" -> PhosphorDesign
-    else -> NebulaDesign
+    // Blockpost is the chosen main design and the fallback.
+    else -> BlockpostDesign
 }
 
 @Composable
