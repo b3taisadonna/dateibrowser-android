@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   build:
@@ -29,9 +30,12 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build all three design APKs
-        run: ./gradlew assembleBlockpostDebug assembleNebulaDebug assemblePhosphorDebug --no-daemon
+        run: |
+          set -o pipefail
+          ./gradlew assembleBlockpostDebug assembleNebulaDebug assemblePhosphorDebug --no-daemon 2>&1 | tee build.log
 
       - name: Upload APKs as artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: dateibrowser-apks
@@ -39,7 +43,32 @@ jobs:
           if-no-files-found: error
 
       - name: Attach APKs to GitHub release (tags only)
-        if: startsWith(github.ref, 'refs/tags/')
+        if: success() && startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: app/build/outputs/apk/*/debug/*.apk
+
+      - name: Publish build log on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f build.log ]; then
+            tail -c 30000 build.log > failure.log
+            ISSUE=$(gh issue list --state open --search "CI build failed in:title" --json number --jq '.[0].number')
+            if [ -n "$ISSUE" ]; then
+              gh issue comment "$ISSUE" --body-file failure.log
+            else
+              gh issue create --title "CI build failed" --body-file failure.log
+            fi
+          fi
+
+      - name: Close failure issue on success
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ISSUE=$(gh issue list --state open --search "CI build failed in:title" --json number --jq '.[0].number')
+          if [ -n "$ISSUE" ]; then
+            gh issue close "$ISSUE" --comment "Build wieder erfolgreich."
+          fi
