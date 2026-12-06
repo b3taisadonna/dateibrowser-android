@@ -3,7 +3,7 @@ package com.b3ta.dateibrowser.core.net
 import jcifs.CIFSContext
 import jcifs.config.PropertyConfiguration
 import jcifs.context.BaseContext
-import jcifs.ntlmssp.NtlmPasswordAuthenticator
+import jcifs.smb.NtlmPasswordAuthenticator
 import jcifs.smb.SmbFile
 import java.io.InputStream
 import java.util.Properties
