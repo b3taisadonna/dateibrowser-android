@@ -46,6 +46,18 @@ jobs:
         if: success() && startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
+          name: DateiBrowser ${{ github.ref_name }}
+          body: |
+            Drei installierbare Design-APKs (Debug, signiert) zum Testen:
+
+            - app-blockpost-debug.apk – Hauptdesign „Blockpost" (gelb)
+            - app-nebula-debug.apk – Design „Nebula" (Glass/Aurora)
+            - app-phosphor-debug.apk – Design „Phosphor" (Terminal/OLED)
+
+            In allen drei Versionen lässt sich das Design in den Einstellungen zusätzlich live umschalten.
+
+            Installation: APK herunterladen, auf dem Gerät öffnen, „Unbekannte Quellen" für den Dateimanager erlauben.
+            Läuft auf Handy, Tablet und Android TV (D-Pad).
           files: app/build/outputs/apk/*/debug/*.apk
 
       - name: Publish build log on failure
